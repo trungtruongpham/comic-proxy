@@ -2,20 +2,121 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 0 0% 5%;
+    --foreground: 36 18% 88%;
+    --card: 30 8% 8%;
+    --card-foreground: 36 18% 88%;
+    --popover: 30 8% 8%;
+    --popover-foreground: 36 18% 88%;
+    --primary: 38 52% 60%;
+    --primary-foreground: 0 0% 5%;
+    --secondary: 30 6% 12%;
+    --secondary-foreground: 36 18% 88%;
+    --muted: 30 6% 12%;
+    --muted-foreground: 30 8% 50%;
+    --accent: 38 52% 60%;
+    --accent-foreground: 0 0% 5%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 30 6% 15%;
+    --input: 30 6% 15%;
+    --ring: 38 52% 60%;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+  }
+}
+
+/* Reading typography — applied to novel content */
+.reading-body {
+  font-family: var(--font-lora), Georgia, "Times New Roman", serif;
+  font-size: 1.0625rem;
+  line-height: 1.95;
+  color: #d4cdc0;
+  word-spacing: 0.02em;
+}
+
+.reading-body p {
+  margin-bottom: 1.5em;
+}
+
+.reading-body p:last-child {
+  margin-bottom: 0;
+}
+
+.reading-body h1,
+.reading-body h2,
+.reading-body h3,
+.reading-body h4 {
+  color: #e2d9c8;
+  font-weight: 600;
+  margin-top: 1.5em;
+  margin-bottom: 0.75em;
+}
+
+.reading-body strong,
+.reading-body b {
+  color: #e2d9c8;
+  font-weight: 600;
+}
+
+.reading-body em,
+.reading-body i {
+  font-style: italic;
+}
+
+.reading-body a {
+  color: #c9a96e;
+  text-decoration: none;
+}
+
+.reading-body a:hover {
+  text-decoration: underline;
+}
+
+/* Dark mode custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2e2b27;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c9a96e;
 }

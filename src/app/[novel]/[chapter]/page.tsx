@@ -1,50 +1,43 @@
-// [novel]/chuong-[chapter]/chapter-page.tsx
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { ChapterService } from "@/services/chapter.service";
-import { ChapterParams } from "@/types/chapter.types";
-import { ChapterNavigation } from "./chapter-navigation";
-import { ChapterContent } from "./chapter-content";
+import { ChapterService } from "@/services/chapter.service"
+import { ChapterParams } from "@/types/chapter.types"
+import { ChapterNavigation } from "./chapter-navigation"
+import { ChapterContent } from "./chapter-content"
+import { ReadingProgress } from "./reading-progress"
 
 export default async function ChapterPage({
   params,
 }: {
-  params: Promise<ChapterParams>;
+  params: Promise<ChapterParams>
 }) {
-  const novelInfo = await params;
-  const chapterNumber = novelInfo.chapter.replace("chapter-", "");
+  const novelInfo = await params
+  const chapterNumber = novelInfo.chapter.replace("chapter-", "")
 
-  try {
-    const response = await ChapterService.fetchChapter(
-      novelInfo.novel,
-      chapterNumber
-    );
+  const response = await ChapterService.fetchChapter(
+    novelInfo.novel,
+    chapterNumber
+  )
 
-    if (!response.ok) {
-      throw new Error(`Failed to fetch chapter ${chapterNumber}`);
-    }
+  if (!response.ok)
+    throw new Error(`Failed to fetch chapter ${chapterNumber}`)
 
-    const html = await response.text();
-    const { title, content } = ChapterService.parseContent(html);
+  const html = await response.text()
+  const { title, content } = ChapterService.parseContent(html)
 
-    return (
-      <div className="max-w-4xl mx-auto p-2 flex flex-col gap-y-4">
+  return (
+    <div className="min-h-dvh bg-[#0d0c0b]">
+      <ReadingProgress />
+      <div className="max-w-3xl mx-auto px-4 py-6 flex flex-col gap-5">
         <ChapterNavigation
-          prevIcon={<ChevronLeft className="w-5 h-5 mr-2" />}
-          nextIcon={<ChevronRight className="w-5 h-5 ml-2" />}
           novel={novelInfo.novel}
           chapter={Number(chapterNumber)}
         />
         <ChapterContent title={title} content={content} />
         <ChapterNavigation
-          className="mt-16 mb-24"
-          prevIcon={<ChevronLeft className="w-5 h-5 mr-2" />}
-          nextIcon={<ChevronRight className="w-5 h-5 ml-2" />}
           novel={novelInfo.novel}
           chapter={Number(chapterNumber)}
+          className="mb-16"
         />
       </div>
-    );
-  } catch (error) {
-    throw error; // Will be caught by error boundary
-  }
+    </div>
+  )
 }

@@ -1,35 +1,40 @@
-// [novel]/chuong-[chapter]/chapter-error.tsx
-"use client";
+"use client"
 
-import { useEffect } from "react";
+import { useEffect } from "react"
+import { AlertTriangle } from "lucide-react"
 
 interface ChapterErrorProps {
-  error: Error;
-  reset: () => void;
+  error: Error
+  reset: () => void
 }
 
 export default function ChapterError({ error, reset }: ChapterErrorProps) {
   useEffect(() => {
-    // Log the error to an error reporting service
-    console.error("Chapter error:", error);
-  }, [error]);
+    console.error("Chapter error:", error)
+  }, [error])
 
   return (
-    <div className="max-w-4xl mx-auto p-4">
-      <div className="bg-white rounded-lg shadow-lg p-6">
-        <h2 className="text-2xl font-bold text-red-600 mb-4">
-          Failed to Load Chapter
+    <div className="min-h-dvh bg-[#0d0c0b] flex items-center justify-center p-6">
+      <div className="bg-[#131210] border border-[#2a2724] rounded-xl p-8 max-w-sm w-full text-center">
+        <div className="flex justify-center mb-5">
+          <div className="w-12 h-12 rounded-full bg-[#1e1c19] flex items-center justify-center">
+            <AlertTriangle className="w-5 h-5 text-[#c9a96e]" />
+          </div>
+        </div>
+        <h2 className="text-lg font-semibold text-[#e2d9c8] mb-2">
+          Không tải được chương
         </h2>
-        <p className="mb-4 text-gray-600">
-          We encountered an error while loading the chapter. Please try again.
+        <p className="text-[#5c5448] text-sm mb-7 leading-relaxed">
+          Đã xảy ra lỗi khi tải nội dung. Vui lòng thử lại.
         </p>
         <button
           onClick={reset}
-          className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors"
+          className="px-6 py-2.5 bg-[#c9a96e] text-[#0d0c0b] rounded-lg text-sm font-semibold
+            hover:bg-[#d4b878] transition-colors active:scale-[0.97] cursor-pointer"
         >
-          Try again
+          Thử lại
         </button>
       </div>
     </div>
-  );
+  )
 }
