@@ -26,7 +26,7 @@ export default async function ChapterPage({
   return (
     <div className="min-h-dvh bg-[#0d0c0b]">
       <ReadingProgress />
-      <div className="max-w-3xl mx-auto px-4 py-6 flex flex-col gap-5">
+      <div className="w-full px-4 py-6 flex flex-col gap-5">
         <ChapterNavigation
           novel={novelInfo.novel}
           chapter={Number(chapterNumber)}

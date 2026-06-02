@@ -62,8 +62,8 @@
 /* Reading typography — applied to novel content */
 .reading-body {
   font-family: var(--font-lora), Georgia, "Times New Roman", serif;
-  font-size: 1.0625rem;
-  line-height: 1.95;
+  font-size: 1.25rem;
+  line-height: 2;
   color: #d4cdc0;
   word-spacing: 0.02em;
 }

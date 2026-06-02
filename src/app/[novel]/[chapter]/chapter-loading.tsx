@@ -7,7 +7,7 @@ export default function ChapterLoading() {
   return (
     <div className="min-h-dvh bg-[#0d0c0b]">
       <div className="fixed top-0 left-0 right-0 h-[2px] bg-[#1e1c19]" />
-      <div className="max-w-3xl mx-auto px-4 py-6 flex flex-col gap-5">
+      <div className="w-full px-4 py-6 flex flex-col gap-5">
         {/* Nav skeleton */}
         <div className="flex gap-3">
           <div className="flex-1 h-12 rounded-lg bg-[#1a1815] animate-pulse" />
@@ -25,7 +25,7 @@ export default function ChapterLoading() {
             {PARAGRAPH_WIDTHS.map((width, i) => (
               <div
                 key={i}
-                className="h-[1.0625rem] bg-[#1a1815] rounded animate-pulse"
+                className="h-5 bg-[#1a1815] rounded animate-pulse"
                 style={{ width }}
               />
             ))}
