@@ -7,7 +7,7 @@ export default function ChapterLoading() {
   return (
     <div className="min-h-dvh bg-[#0d0c0b]">
       <div className="fixed top-0 left-0 right-0 h-[2px] bg-[#1e1c19]" />
-      <div className="w-full px-4 py-6 flex flex-col gap-5">
+      <div className="w-full px-2 py-4 flex flex-col gap-4">
         {/* Nav skeleton */}
         <div className="flex gap-3">
           <div className="flex-1 h-12 rounded-lg bg-[#1a1815] animate-pulse" />
@@ -16,12 +16,12 @@ export default function ChapterLoading() {
 
         {/* Content card skeleton */}
         <div className="bg-[#131210] rounded-xl border border-[#222018] overflow-hidden">
-          <div className="px-6 pt-8 pb-6 sm:px-10 sm:pt-10 border-b border-[#222018]">
+          <div className="px-3 pt-5 pb-4 sm:px-6 sm:pt-7 border-b border-[#222018]">
             <div className="h-2.5 w-14 bg-[#1e1c19] rounded animate-pulse mb-4" />
             <div className="h-6 w-3/4 bg-[#1e1c19] rounded animate-pulse" />
           </div>
 
-          <div className="px-6 py-8 sm:px-10 sm:py-10 space-y-[1.5em]">
+          <div className="px-3 py-5 sm:px-6 sm:py-7 space-y-[1.5em]">
             {PARAGRAPH_WIDTHS.map((width, i) => (
               <div
                 key={i}
@@ -31,7 +31,7 @@ export default function ChapterLoading() {
             ))}
           </div>
 
-          <div className="px-6 pb-8 sm:px-10 sm:pb-10 flex items-center gap-4">
+          <div className="px-3 pb-5 sm:px-6 sm:pb-7 flex items-center gap-4">
             <div className="flex-1 h-px bg-[#222018]" />
             <div className="w-3 h-3 rounded-full bg-[#1e1c19] animate-pulse" />
             <div className="flex-1 h-px bg-[#222018]" />
